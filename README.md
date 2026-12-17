@@ -5,14 +5,14 @@
 ## 安装
 
 ```sh
-npm install github:zhouhua/react-window-glow
+npm install react-window-glow
 ```
 
 在支持 CSS 导入的项目里使用，样式表只需引入一次。
 
 ```tsx
-import { WindowGlow } from '@zhouhua/react-window-glow';
-import '@zhouhua/react-window-glow/style.css';
+import { WindowGlow } from 'react-window-glow';
+import 'react-window-glow/style.css';
 
 export function Card() {
   return (
@@ -39,4 +39,14 @@ export function Card() {
 
 ## 本地开发
 
-运行 `npm ci` 安装依赖，再用 `npm run build` 编译源码和类型声明。
+运行 `npm ci` 安装依赖，用 `npm test` 编译并执行单元测试。
+
+## 更多资料
+
+- [使用指南与动态调参](https://github.com/zhouhua/react-window-glow/blob/main/docs/usage.md)
+- [参与开发](https://github.com/zhouhua/react-window-glow/blob/main/CONTRIBUTING.md)
+- [版本记录](https://github.com/zhouhua/react-window-glow/blob/main/CHANGELOG.md)
+
+## 许可证
+
+[MIT](https://github.com/zhouhua/react-window-glow/blob/main/LICENSE)

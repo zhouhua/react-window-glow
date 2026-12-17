@@ -3,7 +3,7 @@
 import type { CSSProperties, ComponentPropsWithoutRef } from 'react';
 import { useEffect, useRef } from 'react';
 
-const palettes = {
+export const palettes = {
   spectrum: '#74faff,#467aff,#bc62ff,#ff69bc,#ffac60,#fff2a8,#5cfaca,#74faff',
   aurora: '#85ffcb,#197cff,#95faff,#846aff,#85ffcb',
   sunset: '#ffdb90,#ff6651,#fa5ec4,#944aff,#ffdb90',
@@ -23,12 +23,20 @@ export function WindowGlow({
   radius = '24px', surface = '#141521', className = '', style, ...props
 }: WindowGlowProps) {
   const frameRef = useRef<HTMLDivElement>(null);
+  const currentOrbit = useRef<Animation | null>(null);
   useEffect(() => {
     // 改变播放速率，保留当前角度。拖动时从上一次的实际速率继续插值。
-    const orbit = frameRef.current?.getAnimations().find(animation => (animation as CSSAnimation).animationName === 'rwg-orbit');
+    const orbit = frameRef.current?.getAnimations?.().find(animation => (animation as CSSAnimation).animationName === 'rwg-orbit');
     if (!orbit)
       return;
+    if (currentOrbit.current !== orbit) {
+      currentOrbit.current = orbit;
+      orbit.playbackRate = speed;
+      return;
+    }
     const from = orbit.playbackRate;
+    if (from === speed)
+      return;
     const start = performance.now();
     let frame: number;
     function tick(now: number) {

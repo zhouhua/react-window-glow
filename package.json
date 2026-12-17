@@ -1,14 +1,53 @@
 {
-  "name": "@zhouhua/react-window-glow",
+  "name": "react-window-glow",
   "version": "0.1.0",
-  "private": true,
   "type": "module",
   "exports": {
-    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
     "./style.css": "./src/style.css"
   },
-  "files": ["dist", "src/style.css"],
-  "scripts": { "build": "tsc", "prepare": "npm run build" },
-  "peerDependencies": { "react": ">=18" },
-  "devDependencies": { "@types/react": "^19.0.0", "react": "^19.0.0", "typescript": "^5.9.2" }
+  "files": [
+    "dist",
+    "src/style.css"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "npm run build && node --test",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "jsdom": "^26.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.9.2"
+  },
+  "description": "Animated gradient borders for React with smooth palette and speed transitions",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhouhua/react-window-glow.git"
+  },
+  "author": "zhouhua",
+  "keywords": [
+    "react",
+    "gradient",
+    "border",
+    "glow",
+    "animation"
+  ],
+  "types": "./dist/index.d.ts",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
 }
