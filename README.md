@@ -1,0 +1,42 @@
+# React Window Glow
+
+给任意 React 内容加一圈沿轮廓流动的彩色光晕。支持 React 18+，运行时只依赖 React。
+
+## 安装
+
+```sh
+npm install github:zhouhua/react-window-glow
+```
+
+在支持 CSS 导入的项目里使用，样式表只需引入一次。
+
+```tsx
+import { WindowGlow } from '@zhouhua/react-window-glow';
+import '@zhouhua/react-window-glow/style.css';
+
+export function Card() {
+  return (
+    <WindowGlow palette="spectrum" glow={70} width={3} speed={1}
+      style={{ maxWidth: 360 }}>
+      <article style={{ padding: 32, color: 'white' }}>流光边框</article>
+    </WindowGlow>
+  );
+}
+```
+
+| 属性 | 默认值 | 说明 |
+| --- | --- | --- |
+| palette | spectrum | spectrum、aurora、sunset |
+| glow | 70 | 光晕强度，0 至 100 |
+| width | 3 | 外扩的边框宽度，单位 px |
+| speed | 1 | 倍速，1 表示每 6 秒一圈，0 暂停 |
+| radius | 24px | CSS 圆角字符串 |
+| surface | #141521 | 内容背景，建议使用不透明颜色 |
+
+外层接受 div 属性。把内边距放在子元素上，给外侧光晕留出空间，避免祖先元素裁切。
+组件通过 Web Animations API 平滑调速，切换配色时淡入淡出。系统开启减少动态效果时边框静止。
+请使用支持 CSS @property 的现代浏览器。
+
+## 本地开发
+
+运行 `npm ci` 安装依赖，再用 `npm run build` 编译源码和类型声明。

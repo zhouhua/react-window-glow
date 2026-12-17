@@ -1,0 +1,36 @@
+@property --rwg-angle {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+@keyframes rwg-orbit { to { --rwg-angle: 360deg; } }
+.rwg-frame {
+  position: relative;
+  isolation: isolate;
+  animation: rwg-orbit 6s linear infinite;
+}
+.rwg-content {
+  position: relative;
+  border-radius: inherit;
+  display: flow-root;
+}
+.rwg-layer {
+  pointer-events: none;
+  position: absolute;
+  inset: calc(-1 * var(--rwg-line));
+  border-radius: inherit;
+  transition: opacity .45s, inset .25s;
+}
+.rwg-layer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  filter: blur(22px);
+  opacity: var(--rwg-power);
+  transition: opacity .3s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rwg-frame { animation: none; }
+}
