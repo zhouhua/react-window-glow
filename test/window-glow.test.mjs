@@ -34,11 +34,25 @@ for (const [index, palette] of Object.keys(palettes).entries()) {
   test('selects ' + palette, () => {
     const layers = render({ palette }).querySelectorAll('.rwg-layer');
     assert.equal(layers[index].style.opacity, '1');
-    assert.ok([...layers].slice(index + 1).every(layer => layer.style.opacity === '0'));
+    assert.equal([...layers].filter(layer => layer.style.opacity !== '0').length, 1);
     const stops = palettes[palette].split(',');
     assert.equal(stops[0], stops.at(-1));
   });
 }
+
+test('leaves no gradient behind rounded corners when both width and glow are zero', () => {
+  for (const palette of Object.keys(palettes)) {
+    const layers = render({ palette, width: 0, glow: 0 }).querySelectorAll('.rwg-layer');
+    assert.ok([...layers].every(layer => layer.style.opacity === '0'));
+  }
+});
+
+test('supports halo-only, border-only and static modes', () => {
+  for (const props of [{ width: 0 }, { glow: 0 }, { speed: 0 }]) {
+    const layers = render({ ...props, palette: 'sunset' }).querySelectorAll('.rwg-layer');
+    assert.equal([...layers].filter(layer => layer.style.opacity === '1').length, 1);
+  }
+});
 
 test('pauses on mount, ramps speed without seeking and cancels pending work', t => {
   const { window } = new JSDOM('<div id="root"></div>');

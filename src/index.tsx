@@ -22,6 +22,7 @@ export function WindowGlow({
   children, palette = 'spectrum', speed = 1, glow = 70, width = 3,
   radius = '24px', surface = '#141521', className = '', style, ...props
 }: WindowGlowProps) {
+  const visible = width > 0 || glow > 0;
   const frameRef = useRef<HTMLDivElement>(null);
   const currentOrbit = useRef<Animation | null>(null);
   useEffect(() => {
@@ -61,7 +62,7 @@ export function WindowGlow({
         <div key={name} aria-hidden="true" className="rwg-layer"
           style={{
             background: `conic-gradient(from var(--rwg-angle),${colors})`,
-            opacity: name === 'spectrum' || name === palette ? 1 : 0,
+            opacity: visible && name === palette ? 1 : 0,
           }} />
       ))}
       <div className="rwg-content" style={{ background: surface }}>{children}</div>

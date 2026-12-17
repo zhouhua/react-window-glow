@@ -95,7 +95,8 @@ export function WindowGlow({
   width = 3,
   ...props
 }: WindowGlowProps) {
-  const frameRef = useOrbit(enabled ? speed : 0);
+  const visible = enabled && (width > 0 || glow > 0);
+  const frameRef = useOrbit(visible ? speed : 0);
   return (
     <div
       {...props}
@@ -103,7 +104,7 @@ export function WindowGlow({
       data-slot="window-glow"
       className={cn('relative isolate rounded-xl', className)}
     >
-      {Object.entries(palettes).map(([name, colors], index) => (
+      {Object.entries(palettes).map(([name, colors]) => (
         <div
           key={name}
           aria-hidden="true"
@@ -111,7 +112,7 @@ export function WindowGlow({
           style={{
             background: `conic-gradient(from var(${angle}, 0deg), ${colors})`,
             inset: -width,
-            opacity: enabled && (index === 0 || name === palette) ? 1 : 0,
+            opacity: visible && name === palette ? 1 : 0,
           }}
         >
           <div
