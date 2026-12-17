@@ -15,6 +15,7 @@
   ],
   "scripts": {
     "build": "tsc",
+    "build:registry": "node scripts/build-registry.mjs",
     "test": "npm run build && node --test",
     "prepack": "npm run build"
   },

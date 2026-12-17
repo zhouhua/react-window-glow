@@ -2,7 +2,30 @@
 
 给任意 React 内容加一圈沿轮廓流动的彩色光晕。支持 React 18+，运行时只依赖 React。
 
-## 安装
+## 使用 shadcn/ui
+
+在已配置 shadcn/ui 的项目中运行以下命令，CLI 会将组件源码添加到本地 UI 目录。
+
+```sh
+npx shadcn@latest add https://raw.githubusercontent.com/zhouhua/react-window-glow/main/registry/window-glow.json
+```
+
+按项目的 `components.json` 调整导入路径。这种方式无需安装 npm 组件或额外导入样式。
+
+```tsx
+import { WindowGlow } from '@/components/ui/window-glow';
+
+export function GlowCard() {
+  return (
+    <WindowGlow enabled palette="spectrum" width={3} glow={70} speed={1}
+      className="rounded-[24px]" contentClassName="p-8">
+      流光边框
+    </WindowGlow>
+  );
+}
+```
+
+## 使用 npm 组件
 
 ```sh
 npm install react-window-glow
@@ -40,6 +63,7 @@ export function Card() {
 ## 本地开发
 
 运行 `npm ci` 安装依赖，用 `npm test` 编译并执行单元测试。
+修改 `registry/ui/window-glow.tsx` 后运行 `npm run build:registry`，将生成的 `registry/window-glow.json` 和源码一起提交。
 
 ## 更多资料
 
